@@ -1,0 +1,60 @@
+default_agent: strands_claude_context_short_timeout
+agents:
+  strands_claude_context:
+    name: strands_claude_context
+    entrypoint: /home/sagemaker-user/amazon-bedrock-agentcore-workshop/01-AgentCore-runtime/03-advanced-concepts/02-understanding-runtime-context/strands_claude_context.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::783017011417:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-969e6d3fbf
+      execution_role_auto_create: false
+      account: '783017011417'
+      region: us-west-2
+      ecr_repository: 783017011417.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-strands_claude_context
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: strands_claude_context-L5u0UsDZvo
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:783017011417:runtime/strands_claude_context-L5u0UsDZvo
+      agent_session_id: bbcb5902-d191-4c0c-a03c-690007dc05b6
+    codebuild:
+      project_name: bedrock-agentcore-strands_claude_context-builder
+      execution_role: arn:aws:iam::783017011417:role/AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-969e6d3fbf
+      source_bucket: bedrock-agentcore-codebuild-sources-783017011417-us-west-2
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
+  strands_claude_context_short_timeout:
+    name: strands_claude_context_short_timeout
+    entrypoint: /home/sagemaker-user/amazon-bedrock-agentcore-workshop/01-AgentCore-runtime/03-advanced-concepts/02-understanding-runtime-context/strands_claude_context.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::783017011417:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-a7e2508d62
+      execution_role_auto_create: false
+      account: '783017011417'
+      region: us-west-2
+      ecr_repository: 783017011417.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-strands_claude_context_short_timeout
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: strands_claude_context_short_timeout-wUmIQ96PFr
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:783017011417:runtime/strands_claude_context_short_timeout-wUmIQ96PFr
+      agent_session_id: 650f28b9-a022-4cc6-9a7a-9dbce94a5d61
+    codebuild:
+      project_name: bedrock-agentcore-strands_claude_context_short_timeout-builder
+      execution_role: arn:aws:iam::783017011417:role/AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-a7e2508d62
+      source_bucket: bedrock-agentcore-codebuild-sources-783017011417-us-west-2
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null

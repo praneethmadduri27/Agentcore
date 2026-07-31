@@ -1,0 +1,31 @@
+default_agent: multimodal_data_agent
+agents:
+  multimodal_data_agent:
+    name: multimodal_data_agent
+    entrypoint: /home/sagemaker-user/amazon-bedrock-agentcore-workshop/01-AgentCore-runtime/03-advanced-concepts/03-handling-large-payloads/multimodal_data_agent.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::783017011417:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-069e2d958e
+      execution_role_auto_create: false
+      account: '783017011417'
+      region: us-west-2
+      ecr_repository: 783017011417.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-multimodal_data_agent
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: multimodal_data_agent-gox4bqGEAB
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:783017011417:runtime/multimodal_data_agent-gox4bqGEAB
+      agent_session_id: 861b0f6a-411f-4fb6-8c15-d7199207b94b
+    codebuild:
+      project_name: bedrock-agentcore-multimodal_data_agent-builder
+      execution_role: arn:aws:iam::783017011417:role/AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-069e2d958e
+      source_bucket: bedrock-agentcore-codebuild-sources-783017011417-us-west-2
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null

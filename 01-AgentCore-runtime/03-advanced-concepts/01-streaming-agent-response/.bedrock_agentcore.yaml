@@ -1,0 +1,31 @@
+default_agent: strands_claude_streaming
+agents:
+  strands_claude_streaming:
+    name: strands_claude_streaming
+    entrypoint: /home/sagemaker-user/amazon-bedrock-agentcore-workshop/01-AgentCore-runtime/03-advanced-concepts/01-streaming-agent-response/strands_claude_streaming.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::783017011417:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-2ce6205d24
+      execution_role_auto_create: false
+      account: '783017011417'
+      region: us-west-2
+      ecr_repository: 783017011417.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-strands_claude_streaming
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: strands_claude_streaming-Xi7xiPGCy7
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:783017011417:runtime/strands_claude_streaming-Xi7xiPGCy7
+      agent_session_id: 251a556a-55bc-4fa8-a95f-82540457e7c6
+    codebuild:
+      project_name: bedrock-agentcore-strands_claude_streaming-builder
+      execution_role: arn:aws:iam::783017011417:role/AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-2ce6205d24
+      source_bucket: bedrock-agentcore-codebuild-sources-783017011417-us-west-2
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
